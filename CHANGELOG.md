@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased (2026-11-18)
+## Unreleased (2026-12-10)
 
 ### Builds
 
@@ -20,6 +20,8 @@ All notable changes to this project will be documented in this file.
 
 ### Chores
 
+- **deps:** bump golang from `fa3d596` to `70bd7dd` (#22) ([#22](https://github.com/somaz94/contributors-action/pull/22)) ([13416ba](https://github.com/somaz94/contributors-action/commit/13416bac8802e954a2077477569b6d0a194b5af1))
+- **deps:** bump alpine from 3.24 to 3.25 in the docker-minor group (#23) ([#23](https://github.com/somaz94/contributors-action/pull/23)) ([2e54b7d](https://github.com/somaz94/contributors-action/commit/2e54b7dce99c0f916490d0ec8322953769e59ff2))
 - **deps:** bump golang from `d200d2d` to `fa3d596` (#20) ([#20](https://github.com/somaz94/contributors-action/pull/20)) ([6e2f17a](https://github.com/somaz94/contributors-action/commit/6e2f17a2d996e80360cffa7cfb493b7cfcc88d45))
 - **deps:** bump alpine from `be26560` to `f59abe6` (#21) ([#21](https://github.com/somaz94/contributors-action/pull/21)) ([4670c22](https://github.com/somaz94/contributors-action/commit/4670c22e3e1b15d914a29c4d0b5209b6623038d4))
 - **deps:** bump golang from `f92b6ef` to `d200d2d` (#19) ([#19](https://github.com/somaz94/contributors-action/pull/19)) ([8acab3b](https://github.com/somaz94/contributors-action/commit/8acab3bc23239a9c379571911c4ddc100aee0a45))
