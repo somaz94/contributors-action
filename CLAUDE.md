@@ -44,7 +44,7 @@ Key inputs: `token`, `output_file`, `format` (table/list/image), `columns`, `max
 
 ## CI
 
-- `ci.yml` — Unit tests (80% coverage threshold), Docker build, 6 integration tests
+- `ci.yml` — Unit tests (80% coverage threshold), Docker build, integration tests (`uses: ./.action`)
 - Docker: multi-stage build (golang alpine builder → alpine runtime; image versions are pinned in `Dockerfile`)
 
 <br/>

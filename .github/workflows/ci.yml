@@ -65,9 +65,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Test Local Action (dry-run)
         id: test-action
-        uses: ./
+        uses: ./.action
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           output_file: CONTRIBUTORS.md
@@ -85,8 +95,11 @@ jobs:
           output_file=$OUTPUT_FILE
           top_contributor=$TOP_CONTRIBUTOR
           EOF
-          if [ -z "$CONTRIBUTORS_COUNT" ]; then
-            echo "FAIL: contributors_count output is empty"
+          case "$CONTRIBUTORS_COUNT" in
+            ''|*[!0-9]*|0) echo "FAIL: contributors_count is not a positive count: '$CONTRIBUTORS_COUNT'"; exit 1 ;;
+          esac
+          if [ -z "$TOP_CONTRIBUTOR" ]; then
+            echo "FAIL: top_contributor output is empty"
             exit 1
           fi
           echo "PASS: action outputs verified"
@@ -102,9 +115,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Generate Contributors (table)
         id: table-test
-        uses: ./
+        uses: ./.action
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           output_file: CONTRIBUTORS-TABLE.md
@@ -136,9 +159,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Generate Contributors (list)
         id: list-test
-        uses: ./
+        uses: ./.action
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           output_file: CONTRIBUTORS-LIST.md
@@ -174,9 +207,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Generate Contributors (image)
         id: image-test
-        uses: ./
+        uses: ./.action
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           output_file: CONTRIBUTORS-IMAGE.md
@@ -208,9 +251,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Generate with Exclude and Sort by Name
         id: exclude-sort-test
-        uses: ./
+        uses: ./.action
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           output_file: CONTRIBUTORS-FILTERED.md
@@ -231,8 +284,8 @@ jobs:
             exit 1
           fi
           LINE_COUNT=$(wc -l < CONTRIBUTORS-FILTERED.md | tr -d ' ')
-          if [ "$LINE_COUNT" -gt 5 ]; then
-            echo "FAIL: max_contributors=5 but got $LINE_COUNT lines"
+          if [ "$LINE_COUNT" -lt 1 ] || [ "$LINE_COUNT" -gt 5 ]; then
+            echo "FAIL: expected 1-5 lines with max_contributors=5, got $LINE_COUNT"
             exit 1
           fi
           echo "PASS: exclude and sort verified"
@@ -248,6 +301,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
 
       - name: Create test file with markers
         run: |
@@ -266,7 +329,7 @@ jobs:
 
       - name: Update Section in Existing File
         id: section-test
-        uses: ./
+        uses: ./.action
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           output_file: TEST-README.md
@@ -309,9 +372,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Stage the action from this commit
+        # ./ would run the image pinned in action.yml, not this commit's code.
+        run: |
+          set -euo pipefail
+          mkdir .action
+          git archive HEAD | tar -x -C .action
+          sed -i -E "s|^(\s*image:\s*)docker://.*|\1'Dockerfile'|" .action/action.yml
+          grep -qE "^\s*image: 'Dockerfile'$" .action/action.yml
+          echo '/.action/' >> .git/info/exclude
+
       - name: Fetch Contributors from Different Repo
         id: cross-repo-test
-        uses: ./
+        uses: ./.action
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           owner: somaz94
@@ -329,8 +402,11 @@ jobs:
           set -euo pipefail
           echo "contributors_count=$CONTRIBUTORS_COUNT"
           echo "top_contributor=$TOP_CONTRIBUTOR"
-          if [ -z "$CONTRIBUTORS_COUNT" ]; then
-            echo "FAIL: contributors_count is empty"
+          case "$CONTRIBUTORS_COUNT" in
+            ''|*[!0-9]*|0) echo "FAIL: contributors_count is not a positive count: '$CONTRIBUTORS_COUNT'"; exit 1 ;;
+          esac
+          if [ -z "$TOP_CONTRIBUTOR" ]; then
+            echo "FAIL: top_contributor is empty"
             exit 1
           fi
           echo "PASS: cross-repo fetch verified"
