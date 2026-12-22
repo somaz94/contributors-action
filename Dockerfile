@@ -3,7 +3,7 @@
 # multi-arch, and letting the toolchain stage run under QEMU emulation to
 # produce an arm64 binary is minutes of emulated compilation for no reason. Go
 # cross-compiles natively instead, driven by the TARGET* args buildx injects.
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder
 
 WORKDIR /build
 
